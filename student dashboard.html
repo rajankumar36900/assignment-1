@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Dashboard</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    display: flex;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 220px;
+    height: 100vh;
+    background: #2c3e50;
+    color: white;
+    padding: 20px;
+}
+
+.sidebar h2 {
+    margin-bottom: 30px;
+}
+
+.sidebar a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 10px;
+    margin: 5px 0;
+    border-radius: 5px;
+}
+
+.sidebar a:hover {
+    background: #34495e;
+}
+
+/* Main */
+.main {
+    flex: 1;
+    background: #f4f6f9;
+}
+
+/* Navbar */
+.navbar {
+    background: white;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Cards */
+.cards {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+}
+
+.card {
+    flex: 1;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Table */
+.table-container {
+    padding: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background: #3498db;
+    color: white;
+}
+
+/* Responsive */
+@media(max-width: 768px) {
+    .cards {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <h2>Student</h2>
+    <a href="#">Dashboard</a>
+    <a href="#">Courses</a>
+    <a href="#">Assignments</a>
+    <a href="#">Results</a>
+    <a href="#">Profile</a>
+</div>
+
+<!-- Main Content -->
+<div class="main">
+
+    <!-- Navbar -->
+    <div class="navbar">
+        <h3>Dashboard</h3>
+        <p id="date"></p>
+    </div>
+
+    <!-- Cards -->
+    <div class="cards">
+        <div class="card">
+            <h3>Total Courses</h3>
+            <p>5</p>
+        </div>
+        <div class="card">
+            <h3>Assignments</h3>
+            <p>12</p>
+        </div>
+        <div class="card">
+            <h3>Attendance</h3>
+            <p>85%</p>
+        </div>
+    </div>
+
+    <!-- Table -->
+    <div class="table-container">
+        <h3>Recent Activities</h3>
+        <table>
+            <tr>
+                <th>Subject</th>
+                <th>Status</th>
+                <th>Date</th>
+            </tr>
+            <tr>
+                <td>Math</td>
+                <td>Completed</td>
+                <td>25 Apr 2026</td>
+            </tr>
+            <tr>
+                <td>Science</td>
+                <td>Pending</td>
+                <td>26 Apr 2026</td>
+            </tr>
+            <tr>
+                <td>English</td>
+                <td>Completed</td>
+                <td>27 Apr 2026</td>
+            </tr>
+        </table>
+    </div>
+
+</div>
+
+<script>
+// Show current date
+const today = new Date();
+document.getElementById("date").innerText = today.toDateString();
+</script>
+
+</body>
+</html>
